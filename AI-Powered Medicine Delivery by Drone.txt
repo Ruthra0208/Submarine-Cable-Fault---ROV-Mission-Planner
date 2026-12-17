@@ -1,0 +1,12 @@
+Real-World Example: Medicine Delivery by Drone
+
+Imagine a village needs medicine. You are the manager of a drone delivery company.
+
+Before sending a drone, you follow these steps:
+
+1. Webhook: A customer sends a request for medicine delivery. This starts the process.
+2. Guardrail: Check whether the delivery location is allowed. If it is not allowed, stop the process.
+3. ReAct Agent: A planner checks the distance, weather and available drones, then selects the best drone.
+4. Critic (Reflection): Another person checks whether the selected drone and delivery plan are safe.
+5. Loop: If the plan is not safe, the planner corrects it and sends it for checking again.
+6. Memory & Human Approval: The agent remembers past deliveries to this village, and for high-risk deliveries, it takes approval from a human manager before takeoff.
