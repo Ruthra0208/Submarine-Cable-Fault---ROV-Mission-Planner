@@ -1,0 +1,51 @@
+REAL-WORLD CASE STUDY: UNDERSEA FIBER-OPTIC CABLE REPAIR & ROV MISSION DISPATCH
+
+SCENARIO:
+Imagine a submarine internet cable lying on the ocean floor suffers a sudden
+signal drop. You are the Mission Coordinator at an offshore marine control
+center managing autonomous underwater robots (ROVs) and support vessels.
+
+Before deploying an ROV underwater, your AI agent workflow must execute the
+following 6 steps:
+
+1. Alert Ingestion & Prompt Chain (Chat Models, Prompt Templates, Runnable Sequences)
+   A seabed sensor sends a fault alert containing depth, cable kilometer marker,
+   and water pressure readings. Use a prompt template connected in a runnable
+   sequence with a chat model to normalize and summarize the incoming fault alert.
+
+2. Marine Zone Guardrail & Conditional Routing (State, Nodes, Edges, Conditional Routing)
+   Check whether the fault location falls inside a protected coral sanctuary or
+   an active shipping lane. Route restricted zones directly to an abort/hold
+   node; route valid locations to the mission planning node.
+
+3. Live Telemetry Tools & Structured Output (Tools, Tool Calling, Agent Executors, Output Parsing)
+   Equip the agent with tools (get_ocean_current, check_rov_battery_and_tether,
+   find_nearest_support_ship) to gather live marine conditions and produce a
+   structured mission plan (selected_rov, descent_path, repair_window_hours,
+   risk_level) using an output parser.
+
+4. Safety Critic (Graph-Based Agent Workflows)
+   A separate Critic node evaluates the proposed mission plan against strong
+   underwater currents, tether entanglement risks, and return-battery reserves.
+
+5. Revision Loop & Termination (Cycles and Termination)
+   If the Critic flags the plan as unsafe, route back to the planner node to
+   adjust the descent angle or support vessel position and re-verify. Enforce a
+   maximum limit of 3 revision cycles to prevent infinite loops if ocean
+   currents remain unstable.
+
+6. Memory, Checkpointing & Human Approval (Stateful Execution, Checkpointing, Conversation State, Interrupts & Resuming)
+   Use a checkpointer with a unique mission thread_id to persist conversation
+   history, past current spikes in that sector, and mission state across steps.
+   If risk_level is high or depth exceeds 1,200m, pause the workflow using an
+   interrupt for Chief Marine Engineer review, and resume execution once
+   approved or updated.
+
+--------------------------------------------------------------------------------
+DELIVERABLES:
+- Build the LangChain prompt template, tool-calling agent/chain, and structured
+  output parser for alert normalization and mission planning.
+- Implement the LangGraph State, nodes, edges, conditional routing, and a
+  bounded revision cycle (max 3 retries) with clean termination.
+- Configure a checkpointer (thread_id) for stateful memory and add an interrupt
+  for human review and workflow resumption on high-risk missions.
